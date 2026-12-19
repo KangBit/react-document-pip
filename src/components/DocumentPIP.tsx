@@ -28,27 +28,6 @@ export default forwardRef(function DocumentPIP(
   // Expose pipWindow to the parent component
   useImperativeHandle(ref, () => pipWindow, [pipWindow]);
 
-  // Effects
-  useEffect(() => {
-    return () => {
-      togglePictureInPicture(false);
-    };
-  }, []);
-
-  useEffect(() => {
-    togglePictureInPicture(isPipOpen);
-  }, [isPipOpen]);
-
-  useEffect(() => {
-    pipWindow?.addEventListener("pagehide", onClosePIPWindow);
-    pipWindow?.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      pipWindow?.removeEventListener("pagehide", onClosePIPWindow);
-      pipWindow?.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [pipWindow]);
-
   // Methods
   const togglePictureInPicture = (open: boolean) => {
     if (!isPIPSupported) {
@@ -125,6 +104,27 @@ export default forwardRef(function DocumentPIP(
       onClose();
     }
   };
+
+  // Effects
+  useEffect(() => {
+    return () => {
+      togglePictureInPicture(false);
+    };
+  }, []);
+
+  useEffect(() => {
+    togglePictureInPicture(isPipOpen);
+  }, [isPipOpen]);
+
+  useEffect(() => {
+    pipWindow?.addEventListener("pagehide", onClosePIPWindow);
+    pipWindow?.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      pipWindow?.removeEventListener("pagehide", onClosePIPWindow);
+      pipWindow?.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [pipWindow]);
 
   const pipContent = () => {
     const pipRoot = pipWindow?.document.getElementById("pip-root");

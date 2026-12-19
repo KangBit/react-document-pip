@@ -147,6 +147,13 @@ This library uses the [Document Picture-in-Picture API](https://developer.chrome
 
 - [pip-tools](https://pip-tools.com/) - Use handy tools that always stay on top of other windows!
 
+## Development
+
+- `npm run lint` runs Oxlint's correctness rules as errors with the React plugin enabled. Hook usage and Fast Refresh exports are checked explicitly; Hook dependency checks remain warnings.
+- `npm run build` runs TypeScript 7 type checking and builds the library with declaration files.
+
+`@typescript/typescript6` is retained for `vite-plugin-dts`, which needs the JavaScript Compiler API to generate declaration files. The build script invokes TypeScript 7 directly because the fallback package can also install a `tsc` executable.
+
 ## License
 
 MIT
